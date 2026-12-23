@@ -1,0 +1,10 @@
+target/
+node_modules/
+dist/
+# Copied from web/dist when the app is packaged with the site
+app/src/main/resources/static/
+.env
+.idea/
+.vscode/
+*.iml
+.DS_Store
