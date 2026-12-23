@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: live-auction
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/live_auction}
+    username: ${DATABASE_USER:postgres}
+    password: ${DATABASE_PASSWORD:postgres}
+    hikari:
+      maximum-pool-size: 10
+      # Fail a request quickly instead of letting it wait 30 seconds for a busy database.
+      connection-timeout: 5000
+  jackson:
+    deserialization:
+      # Money is whole cents. Reject 100.5 instead of silently cutting it to 100.
+      accept-float-as-int: false
+  lifecycle:
+    timeout-per-shutdown-phase: 10s
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  tomcat:
+    # Also the longest time one write to a stuck client may take.
+    connection-timeout: 10s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+
+auction:
+  # Open event streams per app instance.
+  max-streams: 2000
+  # Stops one address from taking all of them. Behind a proxy, set SERVER_FORWARD_HEADERS_STRATEGY=native,
+  # or all visitors together count as one address.
+  max-streams-per-address: 20

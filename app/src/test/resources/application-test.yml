@@ -1,0 +1,7 @@
+spring:
+  datasource:
+    url: ${TEST_DATABASE_URL:jdbc:postgresql://localhost:5432/live_auction_test}
+    username: ${TEST_DATABASE_USER:postgres}
+    password: ${TEST_DATABASE_PASSWORD:postgres}
+
+ADMIN_TOKEN: test-admin-token-0123456789-0123456789
